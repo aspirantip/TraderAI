@@ -6,12 +6,12 @@
 ## 2. Требования
 - **Треугольный арбитраж**: Поиск разницы в курсах между парами BTC/USDT → ETH/BTC → ETH/USDT
 - **Биржи**: 
-  - Binance (https://www.binance.com)w
+  - BitGet (https://www.bitget.com)
   - Bybit (https://www.bybit.com)
   - MEXC (https://www.mexc.com)
 - **Технологии**: Spring AI, Java 17, Maven
 - **API ключи**:
-  - Binance: API_KEY_BINANCE
+  - BitGet: API_KEY_BITGET
   - Bybit: API_KEY_BYBIT
   - MEXC: API_KEY_MEXC
 - **Логирование**: Сохранение всех сделок в файл с timestamp, объемом, прибылью/убытком
@@ -26,7 +26,7 @@
 ## 4. Агенты
 ### 4.1 Агент обнаружения арбитража
 - Периодически проверяет курсы:
-  - Binance: BTC/USDT
+  - BitGet: BTC/USDT
   - Bybit: ETH/BTC
   - MEXC: ETH/USDT
 - Рассчитывает теоретическую прибыль:
@@ -57,7 +57,7 @@
   ```
   [2025-08-05 00:00:01] 
   Arbitrage opportunity detected: 
-  - Buy BTC on Binance at 30,000 USDT
+  - Buy BTC on BitGet at 30,000 USDT
   - Sell ETH on Bybit at 1,500 BTC
   - Sell USDT on MEXC at 0.05 ETH
   - Potential profit: 12.7%
@@ -86,8 +86,8 @@
 ## 8. Конфигурация безопасности
 - Хранение API-ключей в переменных окружения:
   ```bash
-  export BINANCE_API_KEY=your_key
-  export BINANCE_SECRET=your_secret
+  export BITGET_API_KEY=your_key
+  export BITGET_SECRET=your_secret
   export BYBIT_API_KEY=your_key
   export BYBIT_SECRET=your_secret
   export MEXC_API_KEY=your_key
@@ -152,7 +152,7 @@ src/main/java/com/arbitrage/
 │   ├── ArbitrageOpportunity.java
 │   └── TradeResult.java
 ├── services/
-│   ├── BinanceService.java
+│   ├── BitGetService.java
 │   ├── BybitService.java
 │   └── MEXCService.java
 └── utils/
