@@ -4,6 +4,7 @@ import com.arbitrage.models.ArbitrageOpportunity;
 import com.arbitrage.services.BitGetService;
 import com.arbitrage.services.BybitService;
 import com.arbitrage.services.MEXCService;
+import java.util.Random;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -16,7 +17,7 @@ import java.util.UUID;
 public class ArbitrageAgent {
     
     @Autowired
-    private BitGetService binanceService;
+    private BitGetService bitgetService;
     
     @Autowired
     private BybitService bybitService;
@@ -36,22 +37,22 @@ public class ArbitrageAgent {
     public ArbitrageOpportunity checkForArbitrageOpportunity() {
         try {
             // Получаем курсы с трех бирж
-            BigDecimal binanceBtcUsdt = binanceService.getBtcUsdtPrice();
+            BigDecimal bitgetBtcUsdt = bitgetService.getBtcUsdtPrice();
             BigDecimal bybitEthBtc = bybitService.getEthBtcPrice();
             BigDecimal mexcEthUsdt = mexcService.getEthUsdtPrice();
             
-            if (binanceBtcUsdt == null || bybitEthBtc == null || mexcEthUsdt == null) {
+            if (bitgetBtcUsdt == null || bybitEthBtc == null || mexcEthUsdt == null) {
                 System.out.println("Не удалось получить курсы с одной или нескольких бирж");
                 return null;
             }
             
             // Рассчитываем теоретическую прибыль
             // BTC/USDT * ETH/BTC * USDT/ETH = BTC/BTC (должно быть > 1 для прибыли)
-            BigDecimal crossRate = binanceBtcUsdt.multiply(bybitEthBtc).divide(mexcEthUsdt, 8, RoundingMode.HALF_UP);
+            BigDecimal crossRate = bitgetBtcUsdt.multiply(bybitEthBtc).divide(mexcEthUsdt, 8, RoundingMode.HALF_UP);
             BigDecimal profitPercentage = crossRate.subtract(BigDecimal.ONE);
             
             System.out.println("Текущие курсы:");
-            System.out.println("BitGet BTC/USDT: " + binanceBtcUsdt);
+            System.out.println("BitGet BTC/USDT: " + bitgetBtcUsdt);
             System.out.println("Bybit ETH/BTC: " + bybitEthBtc);
             System.out.println("MEXC ETH/USDT: " + mexcEthUsdt);
             System.out.println("Cross rate: " + crossRate);
@@ -64,7 +65,7 @@ public class ArbitrageAgent {
                 opportunity.setBaseCurrency("BTC");
                 opportunity.setQuoteCurrency("USDT");
                 opportunity.setIntermediateCurrency("ETH");
-                opportunity.setBuyPrice(binanceBtcUsdt);
+                opportunity.setBuyPrice(bitgetBtcUsdt);
                 opportunity.setSellPrice(mexcEthUsdt);
                 opportunity.setCrossRate(bybitEthBtc);
                 opportunity.setProfitPercentage(profitPercentage);
