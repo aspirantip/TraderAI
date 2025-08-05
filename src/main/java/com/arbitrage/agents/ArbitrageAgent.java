@@ -1,7 +1,7 @@
 package com.arbitrage.agents;
 
 import com.arbitrage.models.ArbitrageOpportunity;
-import com.arbitrage.services.BinanceService;
+import com.arbitrage.services.BitGetService;
 import com.arbitrage.services.BybitService;
 import com.arbitrage.services.MEXCService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +16,7 @@ import java.util.UUID;
 public class ArbitrageAgent {
     
     @Autowired
-    private BinanceService binanceService;
+    private BitGetService binanceService;
     
     @Autowired
     private BybitService bybitService;
@@ -51,7 +51,7 @@ public class ArbitrageAgent {
             BigDecimal profitPercentage = crossRate.subtract(BigDecimal.ONE);
             
             System.out.println("Текущие курсы:");
-            System.out.println("Binance BTC/USDT: " + binanceBtcUsdt);
+            System.out.println("BitGet BTC/USDT: " + binanceBtcUsdt);
             System.out.println("Bybit ETH/BTC: " + bybitEthBtc);
             System.out.println("MEXC ETH/USDT: " + mexcEthUsdt);
             System.out.println("Cross rate: " + crossRate);
@@ -70,7 +70,7 @@ public class ArbitrageAgent {
                 opportunity.setProfitPercentage(profitPercentage);
                 opportunity.setPotentialProfit(profitPercentage.multiply(new BigDecimal("100")));
                 opportunity.setTimestamp(LocalDateTime.now());
-                opportunity.setBuyExchange("Binance");
+                opportunity.setBuyExchange("BitGet");
                 opportunity.setSellExchange("MEXC");
                 opportunity.setCrossExchange("Bybit");
                 opportunity.setVolume(BigDecimal.ONE); // Для примера
