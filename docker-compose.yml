@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # Основное приложение арбитражной торговли
+  trading-ai:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - BITGET_API_KEY=${BITGET_API_KEY}
+      - BITGET_SECRET=${BITGET_SECRET}
+      - BYBIT_API_KEY=${BYBIT_API_KEY}
+      - BYBIT_SECRET=${BYBIT_SECRET}
+      - MEXC_API_KEY=${MEXC_API_KEY}
+      - MEXC_SECRET=${MEXC_SECRET}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    depends_on:
+      - prometheus
+    networks:
+      - trading-network
+
+  # Prometheus для сбора метрик
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    networks:
+      - trading-network
+
+  # Grafana для визуализации метрик
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - trading-network
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  trading-network:
+    driver: bridge
