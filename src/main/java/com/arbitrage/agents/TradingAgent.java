@@ -2,7 +2,7 @@ package com.arbitrage.agents;
 
 import com.arbitrage.models.ArbitrageOpportunity;
 import com.arbitrage.models.TradeResult;
-import com.arbitrage.services.BinanceService;
+import com.arbitrage.services.BitGetService;
 import com.arbitrage.services.BybitService;
 import com.arbitrage.services.MEXCService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
 public class TradingAgent {
     
     @Autowired
-    private BinanceService binanceService;
+    private BitGetService bitGetService;
     
     @Autowired
     private BybitService bybitService;
@@ -26,7 +26,7 @@ public class TradingAgent {
     private MEXCService mexcService;
     
     // Комиссии бирж (для примера)
-    private static final BigDecimal BINANCE_FEE = new BigDecimal("0.001"); // 0.1%
+    private static final BigDecimal BITGET_FEE = new BigDecimal("0.001"); // 0.1%
     private static final BigDecimal BYBIT_FEE = new BigDecimal("0.001");   // 0.1%
     private static final BigDecimal MEXC_FEE = new BigDecimal("0.002");    // 0.2%
     
@@ -108,8 +108,8 @@ public class TradingAgent {
             String orderId;
             
             switch (exchange) {
-                case "Binance":
-                    orderId = binanceService.placeBuyOrder("BTCUSDT", amount);
+                case "Bitget":
+                    orderId = bitGetService.placeBuyOrder("BTCUSDT", amount);
                     success = orderId != null && !orderId.isEmpty();
                     break;
                 case "Bybit":
@@ -149,8 +149,8 @@ public class TradingAgent {
             String orderId;
             
             switch (exchange) {
-                case "Binance":
-                    orderId = binanceService.placeSellOrder("ETHBTC", amount);
+                case "Bitget":
+                    orderId = bitGetService.placeSellOrder("ETHBTC", amount);
                     success = orderId != null && !orderId.isEmpty();
                     break;
                 case "Bybit":
@@ -190,8 +190,8 @@ public class TradingAgent {
             String orderId;
             
             switch (exchange) {
-                case "Binance":
-                    orderId = binanceService.placeSellOrder("ETHUSDT", amount);
+                case "Bitget":
+                    orderId = bitGetService.placeSellOrder("ETHUSDT", amount);
                     success = orderId != null && !orderId.isEmpty();
                     break;
                 case "Bybit":
@@ -235,10 +235,10 @@ public class TradingAgent {
         BigDecimal sellAmount = crossAmount; // Предполагаем 1:1 обмен
         
         // Рассчитываем комиссии
-        BigDecimal binanceFee = buyAmount.multiply(BINANCE_FEE);
+        BigDecimal bitgetFee = buyAmount.multiply(BITGET_FEE);
         BigDecimal bybitFee = crossAmount.multiply(BYBIT_FEE);
         BigDecimal mexcFee = sellAmount.multiply(MEXC_FEE);
-        BigDecimal totalFees = binanceFee.add(bybitFee).add(mexcFee);
+        BigDecimal totalFees = bitgetFee.add(bybitFee).add(mexcFee);
         
         // Рассчитываем прибыль
         BigDecimal buyCost = buyAmount.multiply(opportunity.getBuyPrice());

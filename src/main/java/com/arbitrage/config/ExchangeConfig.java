@@ -13,7 +13,7 @@ public class ExchangeConfig {
 
     @Bean
     public BitGetService bitGetService() {
-        return new BitGetService();
+        return new BitGetService(apiKeyProvider.getBitgetApiKey(), apiKeyProvider.getBitgetSecretKey());
     }
 
     @Bean
